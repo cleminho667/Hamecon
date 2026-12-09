@@ -40,7 +40,7 @@ window.HAMECON.app = {
       resume: "Tu as cliqué sur le faux mail de l'exercice ? On t'explique les indices.",
       duree: "2 min",
       icone: "📨",
-      status: "bientot"
+      status: "disponible"
     }
   ],
   // Familles d'indices, réutilisées par tous les modules (et le pop-up de simulation).
