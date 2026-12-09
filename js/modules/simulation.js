@@ -109,13 +109,14 @@
   function simulation(container, params) {
     var data = H.simulation;
     var id = params && params.c;
+    H.progress.done("simulation");
 
     if (id) {
       var c = campagne(data, id) || data.inconnue;
       compter(data, campagne(data, id) ? id : "inconnue");
       container.innerHTML =
         '<section class="card">' +
-          '<p class="eyebrow">Module 3 · Après la simulation</p>' +
+          '<p class="eyebrow">Module ' + H.app.numero("simulation") + ' · Après la simulation</p>' +
           "<h1>" + esc(data.titre) + "</h1>" +
           "<p>" + esc(data.intro) + "</p>" +
           (c.sujet ? '<p class="muted small">Mail de l\'exercice : « ' + esc(c.sujet) + " »</p>" : "") +
@@ -136,8 +137,8 @@
     }).join("");
     container.innerHTML =
       '<section class="card">' +
-        '<p class="eyebrow">Module 3 · 2 min</p>' +
-        "<h1>📨 Après la simulation</h1>" +
+        '<p class="eyebrow">Module ' + H.app.numero("simulation") + ' · 2 min</p>' +
+        '<h1><span aria-hidden="true">📨 </span>Après la simulation</h1>' +
         "<p>Pendant l'exercice annoncé par la direction, de faux mails de phishing sont envoyés. " +
         "Si tu cliques, cette page s'ouvre avec un court pop-up qui t'explique les indices. Aucun reproche, et rien à remplir.</p>" +
         "<p>Le meilleur réflexe reste de <strong>signaler</strong> le mail sans cliquer.</p>" +
@@ -147,7 +148,8 @@
         '<p class="muted small">Ces aperçus ne sont pas comptés.</p>' +
         '<div class="stack">' + apercus + "</div>" +
       "</section>" +
-      transparenceHtml(data);
+      transparenceHtml(data) +
+      '<div class="stack">' + H.progress.nextButton("simulation") + '<a class="btn btn-ghost" href="#/">Retour à l\'accueil</a></div>';
     Array.prototype.forEach.call(container.querySelectorAll(".apercu"), function (b) {
       b.addEventListener("click", function () { ouvrirPopup(campagne(data, b.getAttribute("data-id"))); });
     });

@@ -18,7 +18,8 @@ window.HAMECON.aPropos = {
         "Aucun compte, aucune connexion, aucun nom.",
         "Aucun cookie, aucun traceur publicitaire ou statistique.",
         "Aucun champ de saisie : on ne te demandera jamais de mot de passe ni d'information personnelle.",
-        "Tes réponses et tes scores ne quittent jamais ton téléphone ou ton ordinateur."
+        "Tes réponses et tes scores ne quittent jamais ton téléphone ou ton ordinateur.",
+        "Pour que tu puisses reprendre le parcours plus tard, la liste des modules terminés est gardée dans ton navigateur (stockage local). Elle n'est jamais envoyée, et un bouton sur l'accueil permet de l'effacer."
       ]
     },
     {
@@ -69,6 +70,16 @@ window.HAMECON.aPropos = {
         "Le contenu est validé par la direction avant diffusion.",
         "Les simulations de phishing sont autorisées par la direction et annoncées comme un exercice.",
         "Tous les messages et situations sont fictifs. Aucune information interne confidentielle n'y figure."
+      ]
+    },
+    {
+      icone: "📲",
+      titre: "L'installer sur ton téléphone",
+      paragraphes: ["Tu peux ajouter Hameçon ? à l'écran d'accueil de ton téléphone, comme une application. Une fois ouverte une première fois, elle fonctionne aussi sans connexion."],
+      liste: [
+        "iPhone (Safari) : bouton Partager, puis « Sur l'écran d'accueil ».",
+        "Android (Chrome) : menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».",
+        "Rien n'est installé en dehors de ton navigateur, et aucune donnée n'est collectée."
       ]
     },
     {
