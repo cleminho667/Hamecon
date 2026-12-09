@@ -49,6 +49,7 @@
 
   function route() {
     var r = parseHash();
+    if (H.closePopup) H.closePopup();
     window.scrollTo(0, 0);
     if (r.route && H.modules[r.route]) {
       H.modules[r.route](app, r.params);

@@ -8,7 +8,7 @@ Outil de sensibilisation au phishing et à NIS2 : une petite application web **m
 |---|--------|------|
 | 1 | **Repère le piège** : mails et SMS fictifs à trier (fiable / piège) avec explication immédiate | ✅ v1 |
 | 2 | **Que fais-tu ?** : 6 situations NIS2 à choix (écran suspect, clé USB trouvée, incident un vendredi soir, mot de passe saisi, faux support, délais 24 h / 72 h / 1 mois) | ✅ v1 |
-| 3 | **Après la simulation** : page affichée après un clic sur le faux mail de l'exercice (une phrase, 3 indices max, une action, un lien vers le mini-jeu) | 🔜 |
+| 3 | **Après la simulation** : page affichée après un clic sur le faux mail de l'exercice (pop-up : une phrase, 3 indices max, une action, un lien vers le mini-jeu ; aucun champ de saisie ; comptage anonyme optionnel) + page « Bravo » pour ceux qui signalent | ✅ v1 |
 
 ## Tester en local
 
@@ -21,10 +21,24 @@ Tout le texte est dans le dossier `data/` :
 - `data/app.js` : textes de l'accueil, liste des modules, familles d'indices.
 - `data/repere-le-piege.js` : les messages du module 1. Le haut du fichier explique chaque champ ; pour ajouter un message, copier un bloc `{ ... }` et l'adapter.
 - `data/que-fais-tu.js` : les situations du module 2 (même principe) et la frise des délais affichée dans le bilan.
+- `data/simulation.js` : les campagnes de simulation (pop-up), les textes de transparence et la page « Bravo ».
 
 Le nom fictif de l'entreprise (`Exemple SA`, `exemple-sa.be`) se change à un seul endroit, dans `data/repere-le-piege.js`.
 
 ⚠️ Tous les contenus doivent rester **fictifs** : aucune information interne confidentielle. Contenu à valider par M. Delhuvenne avant diffusion.
+
+## Simulation de phishing (module 3)
+
+- Lien à mettre dans le faux mail : `https://<site>/#/simulation?c=<campagne>` (campagnes : `colis`, `mot-de-passe`, `document-partage`, à éditer dans `data/simulation.js`).
+- **Le même lien pour tout le monde** : ne jamais y ajouter d'e-mail, de numéro d'employé ou de jeton individuel.
+- Lien à mettre dans la réponse du service IT à ceux qui **signalent** le mail : `https://<site>/#/bravo`.
+- `#/simulation` sans paramètre explique l'exercice et montre des aperçus du pop-up (non comptés).
+
+### Comptage anonyme des clics
+
+Désactivé par défaut (`compteur.url` vide dans `data/simulation.js` : rien n'est envoyé). Si on le renseigne, l'app envoie une seule requête `GET <url>?campagne=<id>` par session, **sans cookie ni référent**. Le service qui reçoit cette requête doit seulement incrémenter un compteur par campagne, sans enregistrer d'adresse IP ni d'identifiant. Le choix de ce service se fait avec le DPO (RGPD, CCT n°81).
+
+L'indicateur principal reste le **taux de signalement** et son délai, mesurés côté messagerie (nombre de signalements reçus par le service IT), pas par cette app.
 
 ## Lien direct vers un type d'indice
 
@@ -49,4 +63,4 @@ Site 100 % statique : GitHub Pages, Netlify, ou n'importe quel serveur web. Un w
 
 - Aucun cookie, aucun traceur, aucune requête vers un service externe.
 - Les réponses et le score restent dans le navigateur et ne sont envoyés nulle part.
-- Le seul comptage prévu (module 3) est un compteur **anonyme et agrégé** des clics, annoncé à tous, conformément au RGPD et à la CCT n°81.
+- Le seul comptage prévu (module 3) est un compteur **anonyme et agrégé** des clics, désactivé par défaut, annoncé à tous, conformément au RGPD et à la CCT n°81.

@@ -204,3 +204,31 @@ a.module-card:active { transform: scale(.98); }
 .frise li:first-child .frise-quand { background: var(--primary); color: #fff; }
 .frise-quand { align-self: start; text-align: center; font-weight: 800; font-size: .85rem; background: #e8f0f7; color: var(--primary); border-radius: 8px; padding: 4px 6px; }
 .frise-quoi { font-size: .93rem; }
+
+/* Module 3 : pop-up après la simulation */
+body.has-modal { overflow: hidden; }
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 20; background: rgba(10, 30, 45, .55);
+  display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+  animation: fade .2s ease-out;
+}
+.modal {
+  position: relative; width: 100%; max-width: 520px; max-height: calc(100vh - 24px); overflow-y: auto;
+  background: var(--surface); border-radius: 18px; padding: 22px 20px 20px; outline: none;
+  box-shadow: 0 10px 40px rgba(0,0,0,.25); animation: pop .25s ease-out;
+  padding-bottom: max(20px, env(safe-area-inset-bottom));
+}
+.modal h2 { font-size: 1.3rem; margin: 0 0 .5em; padding-right: 32px; }
+.modal-phrase { font-size: 1.02rem; }
+.modal-close {
+  position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%;
+  border: 0; background: #eef2f6; font-size: 1.5rem; line-height: 1; cursor: pointer; color: var(--text);
+}
+.modal-close:focus-visible { outline: 3px solid #f2b705; }
+@media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+.card ul { padding-left: 1.2em; margin: 0; }
+.card li { margin-bottom: .4em; }
+.indices li, .tags li, .frise li { margin-bottom: 0; }
+.apercu { justify-content: flex-start; text-align: left; font-weight: 600; }
+.card > .small-title:first-child { margin-top: 0; }
