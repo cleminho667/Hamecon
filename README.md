@@ -21,6 +21,7 @@ Tout le texte est dans le dossier `data/` :
 - `data/app.js` : textes de l'accueil, liste des modules, familles d'indices.
 - `data/repere-le-piege.js` : les messages du module 1. Le haut du fichier explique chaque champ ; pour ajouter un message, copier un bloc `{ ... }` et l'adapter.
 - `data/que-fais-tu.js` : les situations du module 2 (même principe) et la frise des délais affichée dans le bilan.
+- `data/a-propos.js` : la page « À propos et confidentialité » (les mentions entre crochets sont à compléter).
 - `data/simulation.js` : les campagnes de simulation (pop-up), les textes de transparence et la page « Bravo ».
 
 Le nom fictif de l'entreprise (`Exemple SA`, `exemple-sa.be`) se change à un seul endroit, dans `data/repere-le-piege.js`.
