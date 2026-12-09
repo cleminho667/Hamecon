@@ -27,6 +27,9 @@ window.HAMECON.repereLePiege = {
   titre: "Repère le piège",
   consigne: "Lis chaque message comme si tu le recevais. Fiable ou piège ? Après chaque réponse, on te montre les indices.",
   entreprise: { nom: "Exemple SA", domaine: "exemple-sa.be" },
+  // Nombre de messages tirés au hasard à chaque partie (≈ 5 minutes).
+  // Ajouter des messages ci-dessous suffit : on retombe moins souvent sur les mêmes.
+  tirage: { pieges: 5, fiables: 3 },
   messages: [
     {
       id: "sms-colis",
@@ -191,6 +194,163 @@ window.HAMECON.repereLePiege = {
         { type: "urgence", texte: "Annoncé à l'avance, sans pression." }
       ],
       reflexe: "Un doute malgré tout ? Appelle le service IT au numéro habituel, pas à un numéro donné dans le mail."
+    },
+    {
+      id: "sms-remboursement-impots",
+      canal: "sms",
+      de: { nom: "Admin-Fiscale", adresse: "Admin-Fiscale" },
+      date: "Hier, 19:41",
+      corps: [
+        "Administration fiscale : vous avez droit à un remboursement de 248,60 €. Complétez vos coordonnées bancaires avant ce soir minuit pour le recevoir."
+      ],
+      lien: { texte: "remboursement-impot-be.com", url: "https://remboursement-impot-be.com/dossier" },
+      verdict: "piege",
+      resume: "Une bonne nouvelle qui demande tes coordonnées bancaires via un lien : c'est l'appât classique du faux remboursement.",
+      indices: [
+        { type: "lien", texte: "Une administration n'envoie pas de lien vers un site en .com pour un remboursement." },
+        { type: "demande", texte: "On te demande tes coordonnées bancaires par SMS : l'administration les a déjà ou passe par son espace sécurisé." },
+        { type: "urgence", texte: "« Avant ce soir minuit » : la pression empêche de vérifier." }
+      ],
+      reflexe: "Ne clique pas. Connecte-toi toi-même au site officiel de l'administration, en tapant l'adresse."
+    },
+    {
+      id: "mail-compte-rendu-collegue",
+      canal: "mail",
+      de: { nom: "Thomas Lemaire", adresse: "thomas.lemaire@{{domaine}}" },
+      objet: "Compte rendu de la réunion de ce matin",
+      date: "Jeudi, 11:47",
+      corps: [
+        "Salut,",
+        "Comme convenu tout à l'heure, voici le compte rendu de la réunion d'équipe. Dis-moi si j'ai oublié quelque chose.",
+        "Bonne fin de journée,",
+        "Thomas"
+      ],
+      pieceJointe: "CR_reunion_equipe.pdf",
+      verdict: "fiable",
+      resume: "Message attendu, d'un collègue, avec l'adresse interne et une pièce jointe PDF annoncée : rien d'anormal.",
+      indices: [
+        { type: "expediteur", texte: "Adresse interne correcte : « @{{domaine}} »." },
+        { type: "piece-jointe", texte: "Un PDF annoncé « comme convenu » : tu attendais ce document." },
+        { type: "forme", texte: "Ton habituel, aucune urgence, aucune demande inhabituelle." }
+      ],
+      reflexe: "Une pièce jointe que tu n'attendais pas, même d'un collègue ? Demande-lui de vive voix avant de l'ouvrir."
+    },
+    {
+      id: "mail-changement-iban",
+      canal: "mail",
+      de: { nom: "Fourniture Bureau Pro — Comptabilité", adresse: "compta@fourniture-bureaupro.be" },
+      objet: "Changement de coordonnées bancaires",
+      date: "Mardi, 15:22",
+      corps: [
+        "Bonjour,",
+        "Suite à un changement de banque, merci de mettre à jour nos coordonnées et d'effectuer le règlement des prochaines factures sur notre nouveau compte : BE71 0000 0000 0069.",
+        "Le paiement de la facture en cours doit être fait cette semaine sur ce nouveau compte.",
+        "Merci de traiter ce changement en priorité et de ne pas tenir compte des anciennes coordonnées."
+      ],
+      verdict: "piege",
+      resume: "C'est une « fraude au RIB » : un faux fournisseur essaie de détourner les paiements vers son compte.",
+      indices: [
+        { type: "expediteur", texte: "Le domaine ressemble à celui du vrai fournisseur, à un tiret près (« bureaupro » au lieu de « bureau-pro »)." },
+        { type: "demande", texte: "Un changement d'IBAN par simple mail : à vérifier systématiquement." },
+        { type: "urgence", texte: "« En priorité », « cette semaine » : on veut éviter que tu vérifies." }
+      ],
+      reflexe: "Tout changement de coordonnées bancaires se vérifie par téléphone, au numéro habituel du fournisseur (pas celui du mail)."
+    },
+    {
+      id: "sms-nouveau-numero",
+      canal: "sms",
+      de: { nom: "Numéro inconnu", adresse: "+32 465 00 00 00" },
+      date: "Aujourd'hui, 17:05",
+      corps: [
+        "Coucou c'est moi, j'ai cassé mon téléphone, voici mon nouveau numéro. Tu peux m'aider ? J'ai une facture urgente à payer aujourd'hui et je n'ai pas accès à mon appli bancaire. Je te rembourse demain 🙏"
+      ],
+      verdict: "piege",
+      resume: "Arnaque au « nouveau numéro » : l'escroc se fait passer pour un proche pour obtenir de l'argent.",
+      indices: [
+        { type: "expediteur", texte: "Un numéro inconnu qui ne dit même pas son prénom." },
+        { type: "demande", texte: "Payer une facture pour quelqu'un : demande inhabituelle." },
+        { type: "urgence", texte: "« Aujourd'hui », « urgent », un emoji qui joue sur l'émotion." }
+      ],
+      reflexe: "Appelle ton proche sur son ancien numéro ou pose-lui une question que seul lui connaît. Ne paie rien avant."
+    },
+    {
+      id: "mail-bon-achat",
+      canal: "mail",
+      de: { nom: "Avantages du personnel", adresse: "avantages@{{domaine}}-rh-avantages.com" },
+      objet: "🎁 Un bon d'achat de 200 € pour chaque employé",
+      date: "Lundi, 09:02",
+      corps: [
+        "Bonjour,",
+        "Pour vous remercier de votre engagement cette année, la direction offre à chaque employé un bon d'achat de 200 €.",
+        "Pour le recevoir, répondez à notre courte enquête de satisfaction et connectez-vous avec vos identifiants professionnels. Offre limitée aux 100 premiers inscrits !"
+      ],
+      lien: { texte: "Recevoir mon bon d'achat", url: "https://{{domaine}}-rh-avantages.com/enquete" },
+      verdict: "piege",
+      resume: "Une offre trop belle, limitée dans le temps, qui demande tes identifiants : c'est un appât.",
+      indices: [
+        { type: "expediteur", texte: "Le domaine commence par « {{domaine}} » mais se termine par « -rh-avantages.com » : ce n'est pas l'entreprise." },
+        { type: "lien", texte: "Le lien demande de se connecter avec ses identifiants professionnels sur un site externe." },
+        { type: "forme", texte: "Trop beau pour être vrai, « limité aux 100 premiers » : on joue sur l'envie et la vitesse." }
+      ],
+      reflexe: "Une vraie annonce de la direction passe par les canaux habituels. Au moindre doute, demande aux RH et signale le mail."
+    },
+    {
+      id: "mail-reservation-salle",
+      canal: "mail",
+      de: { nom: "Réservation de salles", adresse: "salles@{{domaine}}" },
+      objet: "Confirmation : salle Écluse, mardi 14 h – 15 h",
+      date: "Vendredi, 10:15",
+      corps: [
+        "Votre réservation est confirmée.",
+        "Salle Écluse (2e étage) — mardi de 14 h à 15 h.",
+        "Pour modifier ou annuler, utilisez l'outil de réservation habituel."
+      ],
+      verdict: "fiable",
+      resume: "Confirmation automatique d'une action que tu viens de faire, depuis une adresse interne, sans lien ni demande.",
+      indices: [
+        { type: "expediteur", texte: "Adresse interne correcte : « @{{domaine}} »." },
+        { type: "forme", texte: "Message attendu : il confirme une réservation que tu as faite." },
+        { type: "demande", texte: "Rien n'est demandé, on te renvoie vers l'outil habituel." }
+      ],
+      reflexe: "Une confirmation pour une réservation que tu n'as jamais faite ? Là, il faut se méfier et vérifier."
+    },
+    {
+      id: "sms-rappel-rdv",
+      canal: "sms",
+      de: { nom: "Cabinet dentaire", adresse: "+32 2 000 00 00" },
+      date: "Aujourd'hui, 10:00",
+      corps: [
+        "Rappel : vous avez rendez-vous demain à 9 h 30 au cabinet du Dr Martin. En cas d'empêchement, merci d'appeler le cabinet."
+      ],
+      verdict: "fiable",
+      resume: "Simple rappel d'un rendez-vous que tu as pris : pas de lien, pas de paiement, pas de donnée demandée.",
+      indices: [
+        { type: "lien", texte: "Aucun lien à cliquer." },
+        { type: "demande", texte: "On te demande seulement d'appeler si besoin, au numéro que tu connais." },
+        { type: "forme", texte: "Message attendu, en lien avec un rendez-vous que tu as réellement pris." }
+      ],
+      reflexe: "Même un rappel légitime ne demande jamais de payer ou de saisir des données via un lien."
+    },
+    {
+      id: "mail-qr-code-mfa",
+      canal: "mail",
+      de: { nom: "Sécurité des comptes", adresse: "securite@auth-{{domaine}}.net" },
+      objet: "Action obligatoire : réactivez la double authentification",
+      date: "Mercredi, 08:31",
+      corps: [
+        "Bonjour,",
+        "Suite à une mise à jour de sécurité, votre double authentification doit être réactivée avant vendredi.",
+        "Scannez le QR code ci-dessous avec votre téléphone et suivez les instructions."
+      ],
+      lien: { texte: "▦ QR code à scanner", url: "https://auth-{{domaine}}.net/mfa (adresse cachée dans le QR code)" },
+      verdict: "piege",
+      resume: "Le QR code cache l'adresse du site : c'est une technique pour contourner les filtres et voler tes identifiants.",
+      indices: [
+        { type: "lien", texte: "Un QR code empêche de voir l'adresse avant de scanner, et on le scanne avec son téléphone, souvent moins protégé." },
+        { type: "expediteur", texte: "Le domaine « auth-{{domaine}}.net » n'est pas celui de l'entreprise." },
+        { type: "urgence", texte: "« Obligatoire », « avant vendredi » : la pression est là." }
+      ],
+      reflexe: "Ne scanne pas un QR code reçu par mail pour te connecter. Vérifie auprès du service IT."
     }
   ]
 };
