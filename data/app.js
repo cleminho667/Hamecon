@@ -31,7 +31,7 @@ window.HAMECON.app = {
       resume: "Clé USB trouvée, écran bizarre, incident un vendredi soir : le bon réflexe.",
       duree: "5 min",
       icone: "🧭",
-      status: "bientot"
+      status: "disponible"
     },
     {
       id: "simulation",
