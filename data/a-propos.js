@@ -73,6 +73,16 @@ window.HAMECON.aPropos = {
       ]
     },
     {
+      icone: "📲",
+      titre: "L'installer sur ton téléphone",
+      paragraphes: ["Tu peux ajouter Hameçon ? à l'écran d'accueil de ton téléphone, comme une application. Une fois ouverte une première fois, elle fonctionne aussi sans connexion."],
+      liste: [
+        "iPhone (Safari) : bouton Partager, puis « Sur l'écran d'accueil ».",
+        "Android (Chrome) : menu ⋮, puis « Ajouter à l'écran d'accueil » ou « Installer l'application ».",
+        "Rien n'est installé en dehors de ton navigateur, et aucune donnée n'est collectée."
+      ]
+    },
+    {
       icone: "✉️",
       titre: "Une question ?",
       paragraphes: [

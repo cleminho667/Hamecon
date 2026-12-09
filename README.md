@@ -64,6 +64,16 @@ js/app.js             routeur (#/...) et page d'accueil
 js/modules/           un moteur par module
 ```
 
+## Installable et hors connexion
+
+L'app peut être ajoutée à l'écran d'accueil du téléphone (`manifest.webmanifest`, icônes dans `icons/`). Une fois ouverte une première fois, elle fonctionne sans connexion grâce au service worker (`sw.js`) : les pages s'affichent depuis le cache et la dernière version est téléchargée en arrière-plan pour la visite suivante. Cela ne marche qu'une fois le site publié en `https` ; en ouvrant `index.html` en local, l'app fonctionne normalement mais sans mode hors connexion.
+
+Si un nouveau fichier est ajouté au site, l'ajouter aussi à la liste `FICHIERS` de `sw.js` pour qu'il soit disponible hors connexion dès la première visite.
+
+## Accessibilité
+
+Vérifiée avec axe-core (WCAG 2.1 A et AA) sur tous les écrans, sur mobile et sur ordinateur : aucune violation. Navigation complète au clavier, lien « Aller au contenu », animations coupées si le système le demande, compatible avec le mode contraste élevé.
+
 ## Héberger
 
 Site 100 % statique : GitHub Pages, Netlify, ou n'importe quel serveur web. Un workflow GitHub Pages est fourni (`.github/workflows/pages.yml`) : l'activer dans *Settings > Pages > Source : GitHub Actions*. Note : GitHub Pages sur un dépôt privé demande un compte payant ; gratuit une fois le dépôt public.

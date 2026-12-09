@@ -88,6 +88,13 @@
     app.focus({ preventScroll: true });
   }
 
+  // Hors connexion : enregistre le service worker (uniquement en http(s), pas en ouvrant le fichier en local).
+  if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () { /* pas grave : l'app marche en ligne */ });
+    });
+  }
+
   window.addEventListener("hashchange", route);
   route();
 })();
