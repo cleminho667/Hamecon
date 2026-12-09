@@ -19,14 +19,15 @@
  *               piece-jointe, forme  (voir data/app.js)
  *   reflexe     l'action concrète à retenir
  *
- * {{entreprise}} et {{domaine}} sont remplacés automatiquement par les
+ * {{entreprise}}, {{domaine}} (ex. exemple-sa.be) et {{marque}} (le domaine
+ * sans extension, ex. exemple-sa) sont remplacés automatiquement par les
  * valeurs ci-dessous : changer ici le nom fictif de l'entreprise.
  */
 window.HAMECON = window.HAMECON || {};
 window.HAMECON.repereLePiege = {
   titre: "Repère le piège",
   consigne: "Lis chaque message comme si tu le recevais. Fiable ou piège ? Après chaque réponse, on te montre les indices.",
-  entreprise: { nom: "Exemple SA", domaine: "exemple-sa.be" },
+  entreprise: { nom: "Exemple SA", domaine: "exemple-sa.be", marque: "exemple-sa" },
   // Nombre de messages tirés au hasard à chaque partie (≈ 5 minutes).
   // Ajouter des messages ci-dessous suffit : on retombe moins souvent sur les mêmes.
   tirage: { pieges: 5, fiables: 3 },
@@ -276,7 +277,7 @@ window.HAMECON.repereLePiege = {
     {
       id: "mail-bon-achat",
       canal: "mail",
-      de: { nom: "Avantages du personnel", adresse: "avantages@{{domaine}}-rh-avantages.com" },
+      de: { nom: "Avantages du personnel", adresse: "avantages@{{marque}}-rh-avantages.com" },
       objet: "🎁 Un bon d'achat de 200 € pour chaque employé",
       date: "Lundi, 09:02",
       corps: [
@@ -284,11 +285,11 @@ window.HAMECON.repereLePiege = {
         "Pour vous remercier de votre engagement cette année, la direction offre à chaque employé un bon d'achat de 200 €.",
         "Pour le recevoir, répondez à notre courte enquête de satisfaction et connectez-vous avec vos identifiants professionnels. Offre limitée aux 100 premiers inscrits !"
       ],
-      lien: { texte: "Recevoir mon bon d'achat", url: "https://{{domaine}}-rh-avantages.com/enquete" },
+      lien: { texte: "Recevoir mon bon d'achat", url: "https://{{marque}}-rh-avantages.com/enquete" },
       verdict: "piege",
       resume: "Une offre trop belle, limitée dans le temps, qui demande tes identifiants : c'est un appât.",
       indices: [
-        { type: "expediteur", texte: "Le domaine commence par « {{domaine}} » mais se termine par « -rh-avantages.com » : ce n'est pas l'entreprise." },
+        { type: "expediteur", texte: "Le domaine commence par « {{marque}} » mais se termine par « -rh-avantages.com » : ce n'est pas l'entreprise." },
         { type: "lien", texte: "Le lien demande de se connecter avec ses identifiants professionnels sur un site externe." },
         { type: "forme", texte: "Trop beau pour être vrai, « limité aux 100 premiers » : on joue sur l'envie et la vitesse." }
       ],
@@ -334,7 +335,7 @@ window.HAMECON.repereLePiege = {
     {
       id: "mail-qr-code-mfa",
       canal: "mail",
-      de: { nom: "Sécurité des comptes", adresse: "securite@auth-{{domaine}}.net" },
+      de: { nom: "Sécurité des comptes", adresse: "securite@auth-{{marque}}.net" },
       objet: "Action obligatoire : réactivez la double authentification",
       date: "Mercredi, 08:31",
       corps: [
@@ -342,12 +343,12 @@ window.HAMECON.repereLePiege = {
         "Suite à une mise à jour de sécurité, votre double authentification doit être réactivée avant vendredi.",
         "Scannez le QR code ci-dessous avec votre téléphone et suivez les instructions."
       ],
-      lien: { texte: "▦ QR code à scanner", url: "https://auth-{{domaine}}.net/mfa (adresse cachée dans le QR code)" },
+      lien: { texte: "▦ QR code à scanner", url: "https://auth-{{marque}}.net/mfa (adresse cachée dans le QR code)" },
       verdict: "piege",
       resume: "Le QR code cache l'adresse du site : c'est une technique pour contourner les filtres et voler tes identifiants.",
       indices: [
         { type: "lien", texte: "Un QR code empêche de voir l'adresse avant de scanner, et on le scanne avec son téléphone, souvent moins protégé." },
-        { type: "expediteur", texte: "Le domaine « auth-{{domaine}}.net » n'est pas celui de l'entreprise." },
+        { type: "expediteur", texte: "Le domaine « auth-{{marque}}.net » n'est pas celui de l'entreprise." },
         { type: "urgence", texte: "« Obligatoire », « avant vendredi » : la pression est là." }
       ],
       reflexe: "Ne scanne pas un QR code reçu par mail pour te connecter. Vérifie auprès du service IT."
