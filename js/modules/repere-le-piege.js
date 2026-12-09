@@ -6,6 +6,8 @@
  * Paramètre optionnel : #/repere-le-piege?indice=lien
  *   -> ne propose que les messages qui travaillent ce type d'indice
  *      (utilisé par le pop-up de la simulation de phishing).
+ *
+ * À chaque partie, les messages sont tirés au hasard (voir "tirage" dans les données).
  */
 (function () {
   var H = window.HAMECON;
@@ -13,19 +15,25 @@
   var esc = U.esc;
 
   function vars(data) {
-    return { entreprise: data.entreprise.nom, domaine: data.entreprise.domaine };
+    return { entreprise: data.entreprise.nom, domaine: data.entreprise.domaine, marque: data.entreprise.marque };
   }
 
   function selectMessages(data, params) {
     var all = data.messages;
     var focus = params && params.indice;
+    var t = data.tirage || {};
+    var total = (t.pieges || 0) + (t.fiables || 0) || all.length;
     if (focus) {
       var subset = all.filter(function (m) {
         return m.indices.some(function (i) { return i.type === focus; });
       });
-      if (subset.length) return { list: U.shuffle(subset), focus: focus };
+      if (subset.length) return { list: U.shuffle(subset).slice(0, total), focus: focus };
     }
-    return { list: U.shuffle(all), focus: null };
+    if (!data.tirage) return { list: U.shuffle(all), focus: null };
+    // Tirage au hasard : X pièges + Y messages fiables, puis mélange.
+    var pieges = U.shuffle(all.filter(function (m) { return m.verdict === "piege"; })).slice(0, t.pieges);
+    var fiables = U.shuffle(all.filter(function (m) { return m.verdict !== "piege"; })).slice(0, t.fiables);
+    return { list: U.shuffle(pieges.concat(fiables)), focus: null };
   }
 
   function renderMessage(m, v) {
@@ -175,7 +183,7 @@
           "Signaler n'est jamais une erreur, même si le message était fiable.</div>" +
           '<p class="muted small">Ton score reste sur ton téléphone : il n\'est envoyé nulle part.</p>' +
           '<div class="stack">' +
-            '<button class="btn btn-primary" data-action="again">Rejouer</button>' +
+            '<button class="btn btn-primary" data-action="again">Rejouer avec d\'autres messages</button>' +
             '<a class="btn btn-ghost" href="#/">Retour à l\'accueil</a>' +
           "</div>" +
         "</section>";

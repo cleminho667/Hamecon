@@ -12,7 +12,11 @@
     var data = H.queFaisTu;
     var v = { contact: data.contact };
     var t = function (s) { return esc(U.fill(s, v)); };
-    var list = data.situations;
+    // Tirage : les situations « toujours » à la fin, les autres au hasard.
+    var fixes = data.situations.filter(function (x) { return x.toujours; });
+    var autres = U.shuffle(data.situations.filter(function (x) { return !x.toujours; }));
+    var n = Math.max(0, (data.tirage || data.situations.length) - fixes.length);
+    var list = autres.slice(0, n).concat(fixes);
     var state = { index: 0, score: 0, choix: null };
 
     function intro() {
@@ -116,7 +120,7 @@
           '<ol class="frise">' + frise + "</ol>" +
           '<p class="muted small">Ton score reste sur ton téléphone : il n\'est envoyé nulle part.</p>' +
           '<div class="stack">' +
-            '<button class="btn btn-primary" data-action="again">Rejouer</button>' +
+            '<button class="btn btn-primary" data-action="again">Rejouer avec d\'autres situations</button>' +
             '<a class="btn btn-ghost" href="#/">Retour à l\'accueil</a>' +
           "</div>" +
         "</section>";
