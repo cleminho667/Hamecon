@@ -6,8 +6,8 @@ Outil de sensibilisation au phishing et à NIS2 : une petite application web **m
 
 | # | Module | État |
 |---|--------|------|
-| 1 | **Repère le piège** : mails et SMS fictifs à trier (fiable / piège) avec explication immédiate | ✅ v1 |
-| 2 | **Que fais-tu ?** : 6 situations NIS2 à choix (écran suspect, clé USB trouvée, incident un vendredi soir, mot de passe saisi, faux support, délais 24 h / 72 h / 1 mois) | ✅ v1 |
+| 1 | **Repère le piège** : 16 mails et SMS fictifs (8 tirés au hasard par partie : 5 pièges, 3 fiables) à trier, avec explication immédiate | ✅ v1 |
+| 2 | **Que fais-tu ?** : 11 situations NIS2 à choix (6 par partie, dont toujours les délais 24 h / 72 h / 1 mois) : écran suspect, clé USB, incident un vendredi soir, mot de passe saisi, faux support, portable volé, partage de mot de passe, talonnage à la porte, Wi-Fi public, validation MFA inattendue | ✅ v1 |
 | 3 | **Après la simulation** : page affichée après un clic sur le faux mail de l'exercice (pop-up : une phrase, 3 indices max, une action, un lien vers le mini-jeu ; aucun champ de saisie ; comptage anonyme optionnel) + page « Bravo » pour ceux qui signalent | ✅ v1 |
 
 ## Tester en local
@@ -42,6 +42,10 @@ Désactivé par défaut (`compteur.url` vide dans `data/simulation.js` : rien n'
 L'indicateur principal reste le **taux de signalement** et son délai, mesurés côté messagerie (nombre de signalements reçus par le service IT), pas par cette app.
 
 Modèles des faux mails, annonce, réponse « Bravo » et bilan : voir [`docs/simulation/`](docs/simulation/README.md).
+
+## Tirage au hasard
+
+Chaque partie tire au hasard parmi tous les contenus (réglages `tirage` en haut de `data/repere-le-piege.js` et `data/que-fais-tu.js`). Ajouter des messages ou des situations suffit pour varier davantage, sans allonger une partie.
 
 ## Lien direct vers un type d'indice
 
