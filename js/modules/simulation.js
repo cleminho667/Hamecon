@@ -116,7 +116,7 @@
       compter(data, campagne(data, id) ? id : "inconnue");
       container.innerHTML =
         '<section class="card">' +
-          '<p class="eyebrow">Module 3 · Après la simulation</p>' +
+          '<p class="eyebrow">Module ' + H.app.numero("simulation") + ' · Après la simulation</p>' +
           "<h1>" + esc(data.titre) + "</h1>" +
           "<p>" + esc(data.intro) + "</p>" +
           (c.sujet ? '<p class="muted small">Mail de l\'exercice : « ' + esc(c.sujet) + " »</p>" : "") +
@@ -137,7 +137,7 @@
     }).join("");
     container.innerHTML =
       '<section class="card">' +
-        '<p class="eyebrow">Module 3 · 2 min</p>' +
+        '<p class="eyebrow">Module ' + H.app.numero("simulation") + ' · 2 min</p>' +
         "<h1>📨 Après la simulation</h1>" +
         "<p>Pendant l'exercice annoncé par la direction, de faux mails de phishing sont envoyés. " +
         "Si tu cliques, cette page s'ouvre avec un court pop-up qui t'explique les indices. Aucun reproche, et rien à remplir.</p>" +

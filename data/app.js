@@ -36,8 +36,17 @@ window.HAMECON.app = {
       status: "disponible"
     },
     {
-      id: "simulation",
+      id: "signaler",
       numero: 3,
+      titre: "Comment signaler ?",
+      resume: "Le geste qui protège le plus : ne clique pas, signale, supprime.",
+      duree: "3 min",
+      icone: "📣",
+      status: "disponible"
+    },
+    {
+      id: "simulation",
+      numero: 4,
       titre: "Après la simulation",
       resume: "Tu as cliqué sur le faux mail de l'exercice ? On t'explique les indices.",
       duree: "2 min",
@@ -46,7 +55,7 @@ window.HAMECON.app = {
     }
   ],
   // Ordre du parcours guidé (20 minutes maximum au total).
-  parcours: ["repere-le-piege", "que-fais-tu", "simulation"],
+  parcours: ["repere-le-piege", "que-fais-tu", "signaler", "simulation"],
   // Familles d'indices, réutilisées par tous les modules (et le pop-up de simulation).
   indices: {
     expediteur: { label: "Expéditeur", icone: "👤" },

@@ -8,7 +8,8 @@ Outil de sensibilisation au phishing et à NIS2 : une petite application web **m
 |---|--------|------|
 | 1 | **Repère le piège** : 16 mails et SMS fictifs (8 tirés au hasard par partie : 5 pièges, 3 fiables) à trier, avec explication immédiate | ✅ v1 |
 | 2 | **Que fais-tu ?** : 11 situations NIS2 à choix (6 par partie, dont toujours les délais 24 h / 72 h / 1 mois) : écran suspect, clé USB, incident un vendredi soir, mot de passe saisi, faux support, portable volé, partage de mot de passe, talonnage à la porte, Wi-Fi public, validation MFA inattendue | ✅ v1 |
-| 3 | **Après la simulation** : page affichée après un clic sur le faux mail de l'exercice (pop-up : une phrase, 3 indices max, une action, un lien vers le mini-jeu ; aucun champ de saisie ; comptage anonyme optionnel) + page « Bravo » pour ceux qui signalent | ✅ v1 |
+| 3 | **Comment signaler ?** : le geste en 3 temps (ne clique pas, signale, supprime) puis un quiz vrai/faux de 6 questions | ✅ |
+| 4 | **Après la simulation** : page affichée après un clic sur le faux mail de l'exercice (pop-up : une phrase, 3 indices max, une action, un lien vers le mini-jeu ; aucun champ de saisie ; comptage anonyme optionnel) + page « Bravo » pour ceux qui signalent | ✅ v1 |
 
 ## Tester en local
 
@@ -22,6 +23,7 @@ Tout le texte est dans le dossier `data/` :
 - `data/repere-le-piege.js` : les messages du module 1. Le haut du fichier explique chaque champ ; pour ajouter un message, copier un bloc `{ ... }` et l'adapter.
 - `data/que-fais-tu.js` : les situations du module 2 (même principe) et la frise des délais affichée dans le bilan.
 - `data/a-propos.js` : la page « À propos et confidentialité » (les mentions entre crochets sont à compléter).
+- `data/signaler.js` : le module « Comment signaler ? ». **À compléter** : la façon de signaler dans l'entreprise (`signalement`).
 - `data/simulation.js` : les campagnes de simulation (pop-up), les textes de transparence et la page « Bravo ».
 
 Le nom fictif de l'entreprise (`Exemple SA`, `exemple-sa.be`) se change à un seul endroit, dans `data/repere-le-piege.js`.
