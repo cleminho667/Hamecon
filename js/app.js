@@ -44,6 +44,7 @@
       '<details class="card transparence">' +
         "<summary>🔒 Confidentialité : ce qu'on sait (et ce qu'on ne sait pas)</summary>" +
         "<ul>" + a.transparence.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>" +
+        '<p><a href="#/a-propos">Tout savoir sur la confidentialité →</a></p>' +
       "</details>";
   }
 
