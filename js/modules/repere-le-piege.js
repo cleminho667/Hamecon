@@ -162,6 +162,7 @@
     }
 
     function bilan() {
+      H.progress.done("repere-le-piege");
       var total = list.length;
       var msg =
         state.score === total ? "Sans faute, bravo ! Tu as l'œil." :
@@ -183,7 +184,8 @@
           "Signaler n'est jamais une erreur, même si le message était fiable.</div>" +
           '<p class="muted small">Ton score reste sur ton téléphone : il n\'est envoyé nulle part.</p>' +
           '<div class="stack">' +
-            '<button class="btn btn-primary" data-action="again">Rejouer avec d\'autres messages</button>' +
+            H.progress.nextButton("repere-le-piege") +
+            '<button class="btn btn-ghost" data-action="again">Rejouer avec d\'autres messages</button>' +
             '<a class="btn btn-ghost" href="#/">Retour à l\'accueil</a>' +
           "</div>" +
         "</section>";
