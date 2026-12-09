@@ -180,3 +180,27 @@ a.module-card:active { transform: scale(.98); }
     border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; opacity: .6;
   }
 }
+
+/* Module 2 : situations à choix */
+.scenario h2 { font-size: 1.2rem; margin: 0 0 .5em; }
+.scenario-icon { font-size: 2.2rem; margin: 0 0 .2em; line-height: 1; }
+.scenario-question { font-weight: 700; margin: 1em 0 0; }
+.choices { display: grid; gap: 10px; margin: 16px 0; }
+.btn.choice {
+  justify-content: flex-start; text-align: left; font-weight: 500; gap: 12px;
+  background: var(--surface); border-color: var(--border); color: var(--text);
+}
+.btn.choice:not([disabled]):hover { border-color: var(--primary-2); }
+.btn.choice[disabled] { cursor: default; opacity: .6; }
+.btn.choice.is-correct { opacity: 1; border-color: var(--safe); background: var(--safe-bg); }
+.btn.choice.is-wrong { opacity: 1; border-color: #e0a100; background: var(--warn-bg); }
+.choice-num {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  background: #e8f0f7; color: var(--primary); font-weight: 700; font-size: .85rem;
+}
+.frise { list-style: none; padding: 0; margin: 0; position: relative; }
+.frise li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.frise li:last-child { border-bottom: 0; }
+.frise li:first-child .frise-quand { background: var(--primary); color: #fff; }
+.frise-quand { align-self: start; text-align: center; font-weight: 800; font-size: .85rem; background: #e8f0f7; color: var(--primary); border-radius: 8px; padding: 4px 6px; }
+.frise-quoi { font-size: .93rem; }
