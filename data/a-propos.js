@@ -18,7 +18,8 @@ window.HAMECON.aPropos = {
         "Aucun compte, aucune connexion, aucun nom.",
         "Aucun cookie, aucun traceur publicitaire ou statistique.",
         "Aucun champ de saisie : on ne te demandera jamais de mot de passe ni d'information personnelle.",
-        "Tes réponses et tes scores ne quittent jamais ton téléphone ou ton ordinateur."
+        "Tes réponses et tes scores ne quittent jamais ton téléphone ou ton ordinateur.",
+        "Pour que tu puisses reprendre le parcours plus tard, la liste des modules terminés est gardée dans ton navigateur (stockage local). Elle n'est jamais envoyée, et un bouton sur l'accueil permet de l'effacer."
       ]
     },
     {

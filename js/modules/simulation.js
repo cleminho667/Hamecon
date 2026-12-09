@@ -109,6 +109,7 @@
   function simulation(container, params) {
     var data = H.simulation;
     var id = params && params.c;
+    H.progress.done("simulation");
 
     if (id) {
       var c = campagne(data, id) || data.inconnue;
@@ -147,7 +148,8 @@
         '<p class="muted small">Ces aperçus ne sont pas comptés.</p>' +
         '<div class="stack">' + apercus + "</div>" +
       "</section>" +
-      transparenceHtml(data);
+      transparenceHtml(data) +
+      '<div class="stack">' + H.progress.nextButton("simulation") + '<a class="btn btn-ghost" href="#/">Retour à l\'accueil</a></div>';
     Array.prototype.forEach.call(container.querySelectorAll(".apercu"), function (b) {
       b.addEventListener("click", function () { ouvrirPopup(campagne(data, b.getAttribute("data-id"))); });
     });

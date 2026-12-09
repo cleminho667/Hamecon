@@ -236,3 +236,12 @@ body.has-modal { overflow: hidden; }
 .footer p + p { margin-top: .5em; }
 .footer a { color: var(--muted); }
 .transparence p { margin: .75em 0 0; }
+
+/* Parcours guidé */
+.parcours .btn { margin-top: 4px; }
+.parcours-fini { font-weight: 700; color: var(--safe); margin: 8px 0 0; }
+.callout.parcours-fini { color: inherit; font-weight: 600; }
+.done-badge { display: inline-block; background: var(--safe-bg); color: var(--safe); border-radius: 99px; padding: 2px 8px; font-weight: 700; }
+.module-card.is-done { border-color: #cfe7d8; }
+.link-btn { background: none; border: 0; padding: 8px 0 0; margin-top: 6px; color: var(--muted); text-decoration: underline; font: inherit; font-size: .85rem; cursor: pointer; display: block; }
+.link-btn:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }

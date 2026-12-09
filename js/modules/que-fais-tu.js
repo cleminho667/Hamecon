@@ -100,6 +100,7 @@
     }
 
     function bilan() {
+      H.progress.done(ROUTE);
       var total = list.length;
       var msg =
         state.score === total ? "Tous les bons réflexes, bravo !" :
@@ -120,7 +121,8 @@
           '<ol class="frise">' + frise + "</ol>" +
           '<p class="muted small">Ton score reste sur ton téléphone : il n\'est envoyé nulle part.</p>' +
           '<div class="stack">' +
-            '<button class="btn btn-primary" data-action="again">Rejouer avec d\'autres situations</button>' +
+            H.progress.nextButton(ROUTE) +
+            '<button class="btn btn-ghost" data-action="again">Rejouer avec d\'autres situations</button>' +
             '<a class="btn btn-ghost" href="#/">Retour à l\'accueil</a>' +
           "</div>" +
         "</section>";
