@@ -41,6 +41,8 @@ Désactivé par défaut (`compteur.url` vide dans `data/simulation.js` : rien n'
 
 L'indicateur principal reste le **taux de signalement** et son délai, mesurés côté messagerie (nombre de signalements reçus par le service IT), pas par cette app.
 
+Modèles des faux mails, annonce, réponse « Bravo » et bilan : voir [`docs/simulation/`](docs/simulation/README.md).
+
 ## Lien direct vers un type d'indice
 
 `#/repere-le-piege?indice=lien` lance un entraînement ciblé sur un seul type d'indice (`expediteur`, `lien`, `urgence`, `demande`, `piece-jointe`, `forme`). C'est ce lien que le pop-up de la simulation (module 3) utilisera.
