@@ -60,7 +60,7 @@ window.HAMECON.queFaisTu = {
         { texte: "Je la remets au service IT sans la brancher.", correct: true, retour: "Parfait. L'IT pourra l'analyser en sécurité et, si c'est une tentative d'attaque, prévenir tout le monde." },
         { texte: "Je la jette à la poubelle.", correct: false, retour: "Mieux que la brancher, mais l'IT ne saura pas qu'une tentative a peut-être visé l'entreprise." }
       ],
-      reflexe: "Ne jamais brancher un support inconnu. Le remettre à {{contact}}."
+      reflexe: "Ne jamais brancher un support inconnu. Prévenir {{contact}} et lui remettre la clé."
     },
     {
       id: "vendredi-soir",
@@ -138,7 +138,7 @@ window.HAMECON.queFaisTu = {
         { texte: "Je refuse gentiment et je mets en place un message d'absence ou une délégation via le service IT.", correct: true, retour: "Parfait. Il existe des solutions prévues pour ça, sans partager de mot de passe." },
         { texte: "Je l'écris sur un post-it collé sur mon écran pour qu'il le trouve.", correct: false, retour: "Encore plus risqué : n'importe qui passant par là pourrait le lire." }
       ],
-      reflexe: "Un mot de passe ne se partage jamais. Pour une absence : message d'absence ou délégation demandée à {{contact}}."
+      reflexe: "Un mot de passe ne se partage jamais. Pour une absence : message d'absence, ou délégation à demander en contactant {{contact}}."
     },
     {
       id: "porte-badge",
