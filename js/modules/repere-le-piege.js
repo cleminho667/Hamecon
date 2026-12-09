@@ -122,8 +122,8 @@
         progress() +
         renderMessage(m, v) +
         '<div class="answer-bar" role="group" aria-label="Ta réponse">' +
-          '<button class="btn btn-safe" data-choice="fiable">👍 Fiable</button>' +
-          '<button class="btn btn-danger" data-choice="piege">🎣 Piège</button>' +
+          '<button class="btn btn-safe" data-choice="fiable">👍 Fiable <kbd class="kbd">F</kbd></button>' +
+          '<button class="btn btn-danger" data-choice="piege">🎣 Piège <kbd class="kbd">P</kbd></button>' +
         "</div>" +
         '<div class="feedback-slot"></div>';
       window.scrollTo(0, 0);
@@ -142,7 +142,7 @@
       bar.outerHTML =
         renderFeedback(m, choice, v) +
         '<div class="answer-bar"><button class="btn btn-primary" data-action="next">' +
-          (last ? "Voir le bilan" : "Message suivant →") + "</button></div>";
+          (last ? "Voir le bilan" : "Message suivant →") + ' <kbd class="kbd">Entrée</kbd></button></div>';
 
       var fb = container.querySelector(".feedback");
       fb.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -183,6 +183,23 @@
         start(container, params);
       });
     }
+
+    // Raccourcis clavier (ordinateur) : F = fiable, P = piège, Entrée = suivant.
+    if (H._keyHandler) document.removeEventListener("keydown", H._keyHandler);
+    H._keyHandler = function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (location.hash.indexOf("#/repere-le-piege") !== 0) return;
+      var k = e.key.toLowerCase();
+      var active = document.activeElement && document.activeElement.tagName;
+      var target = null;
+      if (k === "f") target = container.querySelector('[data-choice="fiable"]');
+      else if (k === "p") target = container.querySelector('[data-choice="piege"]');
+      else if (k === "enter" && active !== "BUTTON" && active !== "A" && active !== "SUMMARY") {
+        target = container.querySelector('[data-action="next"], [data-action="go"]');
+      }
+      if (target) { e.preventDefault(); target.click(); }
+    };
+    document.addEventListener("keydown", H._keyHandler);
 
     intro();
   }

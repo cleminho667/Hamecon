@@ -162,3 +162,21 @@ a.module-card:active { transform: scale(.98); }
 @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 @media (min-width: 600px) { main { padding: 24px; } }
+
+/* Ordinateur : colonne plus large, en-tête aligné, raccourcis clavier visibles */
+.kbd { display: none; }
+@media (min-width: 900px) {
+  main { max-width: 760px; padding: 32px 24px; }
+  .topbar { padding-left: max(16px, calc((100vw - 760px) / 2 + 24px)); }
+  .hero h1 { font-size: 2.1rem; }
+  .module-list { grid-template-columns: repeat(3, 1fr); }
+  .module-card { flex-direction: column; align-items: flex-start; text-align: left; gap: 8px; }
+  .module-meta { margin-top: auto; }
+  .mail-body, .sms-bubble { font-size: 1rem; }
+}
+@media (hover: hover) and (pointer: fine) {
+  .kbd {
+    display: inline-block; font: 600 .7rem ui-monospace, Menlo, Consolas, monospace;
+    border: 1px solid currentColor; border-radius: 4px; padding: 0 5px; margin-left: 6px; opacity: .6;
+  }
+}
