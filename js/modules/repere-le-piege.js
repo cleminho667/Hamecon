@@ -15,7 +15,7 @@
   var esc = U.esc;
 
   function vars(data) {
-    return { entreprise: data.entreprise.nom, domaine: data.entreprise.domaine };
+    return { entreprise: data.entreprise.nom, domaine: data.entreprise.domaine, marque: data.entreprise.marque };
   }
 
   function selectMessages(data, params) {
