@@ -23,7 +23,7 @@
       container.innerHTML =
         '<section class="card">' +
           '<p class="eyebrow">Module ' + H.app.numero(ROUTE) + " · 3 min</p>" +
-          "<h1>📣 " + esc(data.titre) + "</h1>" +
+          '<h1><span aria-hidden="true">📣 </span>' + esc(data.titre) + "</h1>" +
           "<p>" + esc(data.consigne) + "</p>" +
         "</section>" +
         '<ol class="steps">' + cartes + "</ol>" +
@@ -35,6 +35,7 @@
       var q = quiz[state.index];
       var pct = Math.round((state.index / quiz.length) * 100);
       container.innerHTML =
+        '<h1 class="sr-only">' + esc(data.titre) + " : question " + (state.index + 1) + "</h1>" +
         '<div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + quiz.length +
           '" aria-valuenow="' + state.index + '" aria-label="Progression"><span style="width:' + pct + '%"></span></div>' +
         '<p class="muted small">Question ' + (state.index + 1) + " / " + quiz.length + "</p>" +

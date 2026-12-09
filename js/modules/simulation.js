@@ -138,7 +138,7 @@
     container.innerHTML =
       '<section class="card">' +
         '<p class="eyebrow">Module ' + H.app.numero("simulation") + ' · 2 min</p>' +
-        "<h1>📨 Après la simulation</h1>" +
+        '<h1><span aria-hidden="true">📨 </span>Après la simulation</h1>' +
         "<p>Pendant l'exercice annoncé par la direction, de faux mails de phishing sont envoyés. " +
         "Si tu cliques, cette page s'ouvre avec un court pop-up qui t'explique les indices. Aucun reproche, et rien à remplir.</p>" +
         "<p>Le meilleur réflexe reste de <strong>signaler</strong> le mail sans cliquer.</p>" +

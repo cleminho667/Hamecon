@@ -23,7 +23,7 @@
       container.innerHTML =
         '<section class="card">' +
           '<p class="eyebrow">Module 2 · ' + list.length + " situations · 5 min</p>" +
-          "<h1>🧭 " + esc(data.titre) + "</h1>" +
+          '<h1><span aria-hidden="true">🧭 </span>' + esc(data.titre) + "</h1>" +
           "<p>" + esc(data.consigne) + "</p>" +
           '<button class="btn btn-primary" data-action="go">C\'est parti <kbd class="kbd">Entrée</kbd></button>' +
         "</section>";
@@ -50,6 +50,7 @@
       }).join("");
 
       container.innerHTML =
+        '<h1 class="sr-only">' + esc(data.titre) + " : situation " + (state.index + 1) + "</h1>" +
         progress() +
         '<article class="card scenario">' +
           '<p class="scenario-icon" aria-hidden="true">' + esc(s.icone) + "</p>" +
@@ -58,7 +59,7 @@
           '<p class="scenario-question">' + t(s.question) + "</p>" +
         "</article>" +
         '<div class="choices" role="group" aria-label="Réponses possibles">' + options + "</div>" +
-        '<div class="feedback-slot"></div>';
+        '<div class="feedback-slot" aria-live="polite"></div>';
       window.scrollTo(0, 0);
 
       Array.prototype.forEach.call(container.querySelectorAll(".choice"), function (b) {

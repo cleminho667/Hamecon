@@ -85,7 +85,7 @@
       '<section class="feedback ' + (ok ? "is-ok" : "is-ko") + '" tabindex="-1">' +
         '<p class="feedback-head">' + esc(head) + "</p>" +
         "<p>" + t(m.resume) + "</p>" +
-        '<h3 class="small-title">Les indices</h3>' +
+        '<h2 class="small-title">Les indices</h2>' +
         '<ul class="indices">' + indices + "</ul>" +
         '<p class="reflexe"><strong>Le bon réflexe :</strong> ' + t(m.reflexe) + "</p>" +
       "</section>"
@@ -104,7 +104,7 @@
       container.innerHTML =
         '<section class="card">' +
           '<p class="eyebrow">Module 1 · ' + list.length + (list.length > 1 ? " messages" : " message") + " · 5 min</p>" +
-          "<h1>🔍 " + esc(data.titre) + "</h1>" +
+          '<h1><span aria-hidden="true">🔍 </span>' + esc(data.titre) + "</h1>" +
           (focusInfo
             ? '<p class="focus">Entraînement ciblé : <span class="tag">' + esc(focusInfo.icone) + " " + esc(focusInfo.label) + "</span></p>"
             : "") +
@@ -127,13 +127,14 @@
     function question() {
       var m = list[state.index];
       container.innerHTML =
+        '<h1 class="sr-only">' + esc(data.titre) + " : message " + (state.index + 1) + "</h1>" +
         progress() +
         renderMessage(m, v) +
         '<div class="answer-bar" role="group" aria-label="Ta réponse">' +
           '<button class="btn btn-safe" data-choice="fiable">👍 Fiable <kbd class="kbd">F</kbd></button>' +
           '<button class="btn btn-danger" data-choice="piege">🎣 Piège <kbd class="kbd">P</kbd></button>' +
         "</div>" +
-        '<div class="feedback-slot"></div>';
+        '<div class="feedback-slot" aria-live="polite"></div>';
       window.scrollTo(0, 0);
 
       Array.prototype.forEach.call(container.querySelectorAll("[data-choice]"), function (b) {
@@ -178,7 +179,7 @@
           '<p class="eyebrow">Module 1 terminé</p>' +
           '<p class="score">' + state.score + " / " + total + "</p>" +
           "<p>" + esc(msg) + "</p>" +
-          '<h3 class="small-title">Indices que tu as travaillés</h3>' +
+          '<h2 class="small-title">Indices que tu as travaillés</h2>' +
           '<ul class="tags">' + familles + "</ul>" +
           '<div class="callout"><strong>À retenir :</strong> au moindre doute, ne clique pas et <strong>signale</strong> le message. ' +
           "Signaler n'est jamais une erreur, même si le message était fiable.</div>" +
